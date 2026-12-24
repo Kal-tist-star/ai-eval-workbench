@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --check core.js && node --check app.js && node --test tests/core.test.js
+      - run: node --check core.js && node --check app.js && node --test tests/core.test.js integrations/promptfoo/tests/adapter.test.cjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12
