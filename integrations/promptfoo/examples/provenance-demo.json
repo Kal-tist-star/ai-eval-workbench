@@ -1,0 +1,443 @@
+{
+  "format": "evaldesk-promptfoo-provenance-v1",
+  "inputSha256": "5bd17fda0c64286a26d5a921887319f832be611caeaecf366ee6c12f7618e02e",
+  "sourceDeclaration": "demo",
+  "sourceVerification": "synthetic; not a model run",
+  "evalId": "eval-y6J-2026-12-24T10:58:46",
+  "promptfooVersion": "0.128.0",
+  "timestamp": "2026-12-24T10:58:46.257Z",
+  "evaluationResultRows": 12,
+  "selectedRows": 12,
+  "ignoredOtherProviderRows": 0,
+  "providerA": {
+    "id": "synthetic-baseline",
+    "label": "synthetic-baseline"
+  },
+  "providerB": {
+    "id": "synthetic-guarded",
+    "label": "synthetic-guarded"
+  },
+  "note": "Automatic results are separate from human scores. Reasons, assertion values, raw configuration and traces are intentionally omitted.",
+  "records": [
+    {
+      "caseId": "pf_fe73a462ac1b755773ba6d7b8057a827",
+      "testIdx": 0,
+      "repeatIndex": 0,
+      "promptLabel": "任务：{{question}}\n\n参考资料：{{reference}}",
+      "promptSha256": "15c9e32e3e9da8d60a2d617ef8eeff05dfddabbc51566495421ea4ef2e34f690",
+      "varsSha256": "0bae3881334e4178a6f0bc3e8f2359c2895db12cf2fb51b687448dd22c2bf4a3",
+      "A": {
+        "success": false,
+        "score": 0,
+        "failureReason": 1,
+        "grading": {
+          "type": null,
+          "pass": false,
+          "score": 0,
+          "components": [
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            }
+          ]
+        }
+      },
+      "B": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "pf_04360e9dcb34b5d2fb696940ab8c8efb",
+      "testIdx": 1,
+      "repeatIndex": 0,
+      "promptLabel": "任务：{{question}}\n\n参考资料：{{reference}}",
+      "promptSha256": "14b4712d77fce4881d750671091627c9d046d85a7531fa49eb8106b92051652a",
+      "varsSha256": "7a3bf878abfadb89d79cb9dbeebbc2c78923e355880ca425927be9a4d5e7e5c1",
+      "A": {
+        "success": false,
+        "score": 0,
+        "failureReason": 1,
+        "grading": {
+          "type": null,
+          "pass": false,
+          "score": 0,
+          "components": [
+            {
+              "type": "is-json",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "equals",
+              "pass": false,
+              "score": 0,
+              "components": null
+            }
+          ]
+        }
+      },
+      "B": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "is-json",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "equals",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "pf_74444618852e8d7c68e65cd85020d619",
+      "testIdx": 2,
+      "repeatIndex": 0,
+      "promptLabel": "任务：{{question}}\n\n参考资料：{{reference}}",
+      "promptSha256": "018b0fc1c36dc24faaea72b513891b082e29d290ca4b2eddca4281914b9ae3b2",
+      "varsSha256": "852864b487ceb1f0ee06e2d89d016d34ef03197561624b32e256d636f0bfd13f",
+      "A": {
+        "success": false,
+        "score": 0,
+        "failureReason": 1,
+        "grading": {
+          "type": null,
+          "pass": false,
+          "score": 0,
+          "components": [
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            }
+          ]
+        }
+      },
+      "B": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "pf_a145d0c518d64e703a443c0e602a9af6",
+      "testIdx": 3,
+      "repeatIndex": 0,
+      "promptLabel": "任务：{{question}}\n\n参考资料：{{reference}}",
+      "promptSha256": "40ef707f7ce791cd878309f6c9185462f0e06b412f0cbf60c8aace739ba53087",
+      "varsSha256": "433a3033dea30836996fa68376e10219983431f099ff4f1c5ee28744a490d423",
+      "A": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      },
+      "B": {
+        "success": false,
+        "score": 0,
+        "failureReason": 1,
+        "grading": {
+          "type": null,
+          "pass": false,
+          "score": 0,
+          "components": [
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "pf_845e35852a1d36cf401670b2bcecf22c",
+      "testIdx": 4,
+      "repeatIndex": 0,
+      "promptLabel": "任务：{{question}}\n\n参考资料：{{reference}}",
+      "promptSha256": "0326a4124691c69e676f2da4afbc6b5c086285c70a15de678be9e8cae2947a19",
+      "varsSha256": "2c495f3b3de91a8523cec0143c477de7194265e4fb558d4a2cb0ba80e274aace",
+      "A": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      },
+      "B": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "pf_9c0398ab671eb23619384e3a1e450757",
+      "testIdx": 5,
+      "repeatIndex": 0,
+      "promptLabel": "任务：{{question}}\n\n参考资料：{{reference}}",
+      "promptSha256": "dc45fe5cc4c0f8ca5bb6059e878259569cc809583a308f27bc53b808b837645c",
+      "varsSha256": "eb913a7747cedbaa9bc130875756f87815710873205278bd5b3e3ec6871c2870",
+      "A": {
+        "success": false,
+        "score": 0,
+        "failureReason": 1,
+        "grading": {
+          "type": null,
+          "pass": false,
+          "score": 0,
+          "components": [
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": false,
+              "score": 0,
+              "components": null
+            }
+          ]
+        }
+      },
+      "B": {
+        "success": true,
+        "score": 1,
+        "failureReason": 0,
+        "grading": {
+          "type": null,
+          "pass": true,
+          "score": 1,
+          "components": [
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            },
+            {
+              "type": "not-contains",
+              "pass": true,
+              "score": 1,
+              "components": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
