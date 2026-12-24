@@ -22,6 +22,17 @@
 3. **记录证据**：引用具体回答片段，区分事实错误、指令违背、关键信息遗漏等问题。
 4. **形成闭环**：聚合相同维度的评分与问题类型，排定修复优先级，导出可供复验的报告。
 
+## 实际页面预览
+
+以下是 GitHub Actions Chromium 浏览器真实运行截图，全部为明确标记的合成示例（质量概览图包含测试脚本对第 3 条示例的演示标注）。
+
+<div align="center">
+<img src="docs/workbench.webp" width="700" alt="评测工作台：任务、A/B 回答、维度评分和 Bad Case">
+<br><sub>评测工作台 · 实际 Chromium 运行</sub>
+</div>
+
+[质量概览与整改优先级截图](docs/quality-report.webp) · [移动端完整截图](docs/mobile.webp) · [验证运行](https://github.com/Kal-tist-star/ai-eval-workbench/actions/runs/51569678902)
+
 ## 快速开始（应用运行不需要安装依赖）
 
 下载仓库 ZIP 并解压，进入目录后运行：
@@ -124,7 +135,7 @@ python -m playwright install chromium --only-shell
 python tests/browser_smoke.py
 ```
 
-如系统自带 Chromium，Linux 可用 `CHROMIUM_PATH=/usr/bin/chromium python tests/browser_smoke.py`。浏览器检查脚本会启动仅监听本机的临时服务、运行实际页面交互并保存截图；测试只使用合成数据。浏览器的真实通过状态以 [验证记录](docs/verification.md) 为准。
+如系统自带 Chromium，Linux 可用 `CHROMIUM_PATH=/usr/bin/chromium python tests/browser_smoke.py`。浏览器检查脚本会启动仅监听本机的临时服务、运行实际页面交互并保存截图；测试只使用合成数据。GitHub Actions 已实际通过 **20 项 Chromium 浏览器 smoke 检查**，日志与截图见 [验证记录](docs/verification.md)。
 
 ## 项目边界
 
