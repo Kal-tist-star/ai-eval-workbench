@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="EvalDesk · 离线 AI 模型人工评测工作台">
+<title>EvalDesk · AI 模型评测工作台</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到评测内容</a>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">E</span><div><strong>EvalDesk</strong><small>AI 模型评测工作台</small></div></div>
+  <nav aria-label="工作区"><button class="nav active" id="navReview" aria-pressed="true">评测工作台</button><button class="nav" id="navReport" aria-pressed="false">质量概览</button></nav>
+  <div class="top-actions"><span class="local"><span aria-hidden="true"></span> 本地模式</span><button id="rubricBtn" class="button secondary">评分标准</button><button id="exportJSON" class="button secondary">导出数据</button></div>
+</header>
+<main class="wrap" id="workspace">
+  <section class="intro">
+    <div><div class="eyebrow">HUMAN-IN-THE-LOOP / A·B</div><h1 id="pageTitle">让模型回答可比较。</h1><p id="pageDesc">从任务、参考依据到定性证据，结构化记录 A/B 差异与改进机会。</p></div>
+    <div class="intro-actions"><button class="button secondary" id="importBtn">导入 JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden><button class="button primary" id="createBtn"><span aria-hidden="true">＋</span> 新建用例</button></div>
+  </section>
+  <div class="banner" role="note"><div><strong>演示数据提示</strong><span>内置样例与评分均为人为构造，非真实模型测试。手动录入时请避免个人敏感信息。</span></div><button id="resetDemo" class="text-button">恢复演示</button></div>
+  <section id="metrics" class="metrics" aria-label="评测数据概览"></section>
+  <section id="reviewView" class="layout">
+    <aside class="panel sidebar" aria-label="用例清单">
+      <div class="panel-header"><div><span class="eyebrow">CASE LIBRARY</span><h2>用例库</h2></div><span id="caseCount" class="pill"></span></div>
+      <label for="search" class="sr-only">搜索用例</label><input id="search" placeholder="搜索标题 / 场景" type="search">
+      <label for="statusFilter" class="sr-only">筛选用例状态</label><select id="statusFilter"><option value="all">全部状态</option><option value="pending">待评测</option><option value="done">已完成</option></select>
+      <div id="caseList" class="case-list"></div>
+      <div class="sidebar-foot"><span class="dot"></span><span id="saveStatus" role="status">本地自动保存</span></div>
+    </aside>
+    <div id="detail" class="detail"></div>
+  </section>
+  <section id="reportView" hidden></section>
+  <footer>EvalDesk v1.0 · 人工标注辅助工具，仅在本地处理数据。<span>高分不等于上线许可；聚类、复验和人审同样重要。</span></footer>
+</main>
+<dialog id="editor"><form id="editorForm" method="dialog"><div class="dialog-head"><h2 id="editorTitle">新建用例</h2><button type="button" class="icon-button" data-close="editor" aria-label="关闭">×</button></div><div id="editorContent"></div><div class="dialog-foot"><button type="button" class="button secondary" data-close="editor">取消</button><button type="submit" class="button primary">保存用例</button></div><p class="error" id="editorError" role="alert"></p></form></dialog>
+<dialog id="rubricDialog"><form id="rubricForm" method="dialog"><div class="dialog-head"><h2>配置评分标准</h2><button type="button" class="icon-button" data-close="rubricDialog" aria-label="关闭">×</button></div><p class="muted">每个维度 0–4 分，按照权重归一化为 100 分。修改标准会清除旧分数和评分依据（问题证据保留），避免混用评测口径。</p><div id="rubricRows"></div><button type="button" id="addDim" class="button secondary">＋ 增加维度</button><p class="error" id="rubricError" role="alert"></p><div class="dialog-foot"><button type="button" class="button secondary" data-close="rubricDialog">取消</button><button type="submit" class="button primary">保存标准</button></div></form></dialog>
+<dialog id="issueDialog"><form id="issueForm" method="dialog"><div class="dialog-head"><h2>记录 Bad Case</h2><button type="button" class="icon-button" data-close="issueDialog" aria-label="关闭">×</button></div><div id="issueFields"></div><p class="error" id="issueError" role="alert"></p><div class="dialog-foot"><button type="button" class="button secondary" data-close="issueDialog">取消</button><button type="submit" class="button primary">保存问题</button></div></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
