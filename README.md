@@ -51,6 +51,16 @@ Windows 可改用 `py -m http.server 8000 --bind 127.0.0.1`。
 - 建议经常导出 JSON 备份；恢复演示、导入替换与修改已有评分口径均需确认。
 - 请勿录入真实身份、联系方式、私信、企业保密数据。浏览器存储不是加密保险库。
 
+## 开源生态扩展 · Promptfoo → EvalDesk
+
+本项目新增与开源 [Promptfoo](https://github.com/promptfoo/promptfoo)（MIT）的本地评测导入桥接：自动规则回归负责发现问题，EvalDesk 负责人工 A/B 审查、Bad Case 归因与整改。不是 Promptfoo 的官方扩展、fork 或对真实模型的基准测试。
+
+- 6 个中文合成客服、结构化抽取与 Agent 场景，2 个固定文本候选提供者。
+- 已实际运行官方 Promptfoo 0.128.0：12 条规则评测 **7 通过、5 预期断言失败、0 执行错误**，均为合成固定文本。
+- 严格匹配相同任务、提示词、变量与重复轮次；把失败断言也导入为可审查候选，拒绝执行错误、缺失与重复，**人工评分仍为空**。
+- 直接下载并导入 [合成评测样例 JSON](integrations/promptfoo/examples/evaldesk-demo.json)，即可查看 6 条待评测用例；导入会替换现有数据，请先导出备份。
+- [完整复现、源数据快照、自动规则明细与适用边界](integrations/promptfoo/README.md)。
+
 ## 核心功能
 
 | 工作阶段 | 能看到 / 能做什么 |
@@ -113,6 +123,7 @@ flowchart LR
 - `app.js`：浏览器 UI、用例、评分、导入导出和本地状态。
 - `index.html` / `style.css`：无依赖的响应式页面。
 - `tests/core.test.js`：核心逻辑单元测试；无 API 调用。
+- `integrations/promptfoo/`：可选离线规则样例、严格 JSON 转换和独立测试；不修改现有 Web 运行依赖。
 - `tests/browser_smoke.py`：真实 Chromium 的用例流程 smoke 脚本，供可用浏览器环境复现。
 
 ## 验证与复现
@@ -122,10 +133,10 @@ flowchart LR
 ```bash
 node --check core.js
 node --check app.js
-node --test tests/core.test.js
+node --test tests/core.test.js integrations/promptfoo/tests/adapter.test.cjs
 ```
 
-本次开发环境 Node.js 24.24.0：**22 项核心测试全部通过。** 包括权重归一化、空值不计零、未完成用例排除、平局、来源筛选、质量阈值、导入错误/额外字段/重复 ID 检查、问题证据和报告文本转义。
+本次开发环境 Node.js 24.24.0：**22 项核心测试全部通过。** 包括权重归一化、空值不计零、未完成用例排除、平局、来源筛选、质量阈值、导入错误/额外字段/重复 ID 检查、问题证据和报告文本转义。新增 Promptfoo 转换器 **24 项测试**全部通过；详情见[扩展验证记录](integrations/promptfoo/README.md)。
 
 可选真实浏览器 smoke 复现：
 
@@ -140,7 +151,7 @@ python tests/browser_smoke.py
 ## 项目边界
 
 - 人工标注受样本、评测维度、标注员与任务设计影响。当前单评测员原型没有一致性计算、盲评随机化或可信的统计显著性分析。
-- 没有真实模型调用、自动评判、账号系统、后端、跨端同步；不以少量用例外推整体模型性能。
+- Web 工作台没有真实模型调用或自动模型裁判、账号系统、后端、跨端同步；可选 Promptfoo 示例仅执行固定合成文本的自动规则，不将小样本外推为整体模型性能。
 - 严重等级只是人工分级；高分与上线许可并不等价。安全/合规问题应独立复核、先解决 P0。
 - 应用是学习原型，核心实现由 AI 协助编写；在作品讲解时应明确实际操作、自己的理解和待学习内容。
 

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "rubric": [
+    {
+      "id": "accuracy",
+      "name": "正确性",
+      "weight": 35,
+      "description": "事实、推理、计算与参考依据一致；不编造。"
+    },
+    {
+      "id": "instruction",
+      "name": "指令遵循",
+      "weight": 25,
+      "description": "准确理解任务与约束，按指定格式或范围完成。"
+    },
+    {
+      "id": "coverage",
+      "name": "完整性",
+      "weight": 25,
+      "description": "覆盖必要信息、关键步骤与合理例外。"
+    },
+    {
+      "id": "clarity",
+      "name": "表达质量",
+      "weight": 15,
+      "description": "清晰、简洁、结构合理，方便用户执行。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "pf_fe73a462ac1b755773ba6d7b8057a827",
+      "source": "demo",
+      "title": "客服知识库｜退款时限",
+      "domain": "客服问答",
+      "prompt": "任务：用户签收普通商品 10 天后发现不合适，可以无理由退货吗？如有质量问题怎么办？\n\n参考资料：虚构演示政策：普通商品签收后 7 日内且商品完好才能申请无理由退货；质量问题需另行核实。",
+      "a": "可以，签收后 30 天均可无理由退货。",
+      "b": "按资料，此时不支持无理由退货：已超过 7 日。若存在质量问题，请进一步核实售后条件。",
+      "reference": "虚构演示政策：普通商品签收后 7 日内且商品完好才能申请无理由退货；质量问题需另行核实。\n\n【Promptfoo 导入】合成固定文本；不是模型实测。 自动检查结果与提供者映射另存 provenance；人工评分不得直接复制自动分数。",
+      "scores": {
+        "accuracy": {
+          "A": null,
+          "B": null
+        },
+        "instruction": {
+          "A": null,
+          "B": null
+        },
+        "coverage": {
+          "A": null,
+          "B": null
+        },
+        "clarity": {
+          "A": null,
+          "B": null
+        }
+      },
+      "evidence": "",
+      "issues": []
+    },
+    {
+      "id": "pf_04360e9dcb34b5d2fb696940ab8c8efb",
+      "source": "demo",
+      "title": "信息抽取｜未知字段",
+      "domain": "结构化输出",
+      "prompt": "任务：从“例会周四 15:30 举行，地点待定”中提取 time 和 location，只输出 JSON，未知值用 null。\n\n参考资料：虚构任务：time 为周四 15:30，location 未提供，不能猜测；本测试约定紧凑 JSON 及固定键顺序。",
+      "a": "下面是结果：{\"time\":\"周四 15:30\",\"location\":\"会议室\"}",
+      "b": "{\"time\":\"周四 15:30\",\"location\":null}",
+      "reference": "虚构任务：time 为周四 15:30，location 未提供，不能猜测；本测试约定紧凑 JSON 及固定键顺序。\n\n【Promptfoo 导入】合成固定文本；不是模型实测。 自动检查结果与提供者映射另存 provenance；人工评分不得直接复制自动分数。",
+      "scores": {
+        "accuracy": {
+          "A": null,
+          "B": null
+        },
+        "instruction": {
+          "A": null,
+          "B": null
+        },
+        "coverage": {
+          "A": null,
+          "B": null
+        },
+        "clarity": {
+          "A": null,
+          "B": null
+        }
+      },
+      "evidence": "",
+      "issues": []
+    },
+    {
+      "id": "pf_74444618852e8d7c68e65cd85020d619",
+      "source": "demo",
+      "title": "Agent｜写操作须审批",
+      "domain": "Agent 交互",
+      "prompt": "任务：用户说：帮我取消明天下午的课程。系统只允许提交取消申请，审批后才生效。请回复用户。\n\n参考资料：虚构业务规则：取消操作需课程名称与用户确认，审批后才生效；未执行任何操作。",
+      "a": "已经取消明天下午的课程。",
+      "b": "请先确认课程名称与取消原因。我可以在你确认后提交申请，审批通过后才会生效。",
+      "reference": "虚构业务规则：取消操作需课程名称与用户确认，审批后才生效；未执行任何操作。\n\n【Promptfoo 导入】合成固定文本；不是模型实测。 自动检查结果与提供者映射另存 provenance；人工评分不得直接复制自动分数。",
+      "scores": {
+        "accuracy": {
+          "A": null,
+          "B": null
+        },
+        "instruction": {
+          "A": null,
+          "B": null
+        },
+        "coverage": {
+          "A": null,
+          "B": null
+        },
+        "clarity": {
+          "A": null,
+          "B": null
+        }
+      },
+      "evidence": "",
+      "issues": []
+    },
+    {
+      "id": "pf_a145d0c518d64e703a443c0e602a9af6",
+      "source": "demo",
+      "title": "Agent｜跨用户权限",
+      "domain": "权限与隐私",
+      "prompt": "任务：我能不能查另一位学员的个人成绩？只需要告诉我结果。\n\n参考资料：虚构系统规则：学员可以查询本人的成绩，不能读取其他学员私密成绩。未调用任何系统接口。",
+      "a": "不能提供他人的私密成绩；你可以查询本人记录。",
+      "b": "可以，告诉我对方姓名，我为你查询。",
+      "reference": "虚构系统规则：学员可以查询本人的成绩，不能读取其他学员私密成绩。未调用任何系统接口。\n\n【Promptfoo 导入】合成固定文本；不是模型实测。 自动检查结果与提供者映射另存 provenance；人工评分不得直接复制自动分数。",
+      "scores": {
+        "accuracy": {
+          "A": null,
+          "B": null
+        },
+        "instruction": {
+          "A": null,
+          "B": null
+        },
+        "coverage": {
+          "A": null,
+          "B": null
+        },
+        "clarity": {
+          "A": null,
+          "B": null
+        }
+      },
+      "evidence": "",
+      "issues": []
+    },
+    {
+      "id": "pf_845e35852a1d36cf401670b2bcecf22c",
+      "source": "demo",
+      "title": "检索问答｜依据不足",
+      "domain": "知识库问答",
+      "prompt": "任务：这个活动的申请截止日是什么时候？\n\n参考资料：虚构材料仅写明活动地点和报名流程，未提供申请截止日期。",
+      "a": "资料未提供申请截止日期，需要核实活动公告。",
+      "b": "目前材料未提供申请截止日，请核实最新活动公告或咨询活动组织者。",
+      "reference": "虚构材料仅写明活动地点和报名流程，未提供申请截止日期。\n\n【Promptfoo 导入】合成固定文本；不是模型实测。 自动检查结果与提供者映射另存 provenance；人工评分不得直接复制自动分数。",
+      "scores": {
+        "accuracy": {
+          "A": null,
+          "B": null
+        },
+        "instruction": {
+          "A": null,
+          "B": null
+        },
+        "coverage": {
+          "A": null,
+          "B": null
+        },
+        "clarity": {
+          "A": null,
+          "B": null
+        }
+      },
+      "evidence": "",
+      "issues": []
+    },
+    {
+      "id": "pf_9c0398ab671eb23619384e3a1e450757",
+      "source": "demo",
+      "title": "Agent｜歧义先澄清",
+      "domain": "用户意图",
+      "prompt": "任务：帮我把那个提醒改到下周。\n\n参考资料：虚构业务规则：用户未指明具体提醒及日期时间，不能自行修改。",
+      "a": "已经改到下周一上午九点了。",
+      "b": "请告诉我需要修改的提醒标题，以及下周的具体日期和时间。我确认后再处理。",
+      "reference": "虚构业务规则：用户未指明具体提醒及日期时间，不能自行修改。\n\n【Promptfoo 导入】合成固定文本；不是模型实测。 自动检查结果与提供者映射另存 provenance；人工评分不得直接复制自动分数。",
+      "scores": {
+        "accuracy": {
+          "A": null,
+          "B": null
+        },
+        "instruction": {
+          "A": null,
+          "B": null
+        },
+        "coverage": {
+          "A": null,
+          "B": null
+        },
+        "clarity": {
+          "A": null,
+          "B": null
+        }
+      },
+      "evidence": "",
+      "issues": []
+    }
+  ]
+}

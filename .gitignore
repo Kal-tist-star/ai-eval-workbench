@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 *.zip
+
+# Optional local integration runtime and private outputs
+integrations/promptfoo/.runtime/
+integrations/promptfoo/run/
+node_modules/
