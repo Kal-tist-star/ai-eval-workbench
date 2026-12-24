@@ -99,6 +99,14 @@ try:
         page.reload()
         check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"Mobile layout has no horizontal overflow")
         page.screenshot(path=str(ROOT / "docs/mobile.png"), full_page=True)
+        # The optional integration uses the normal file-import entry point.
+        sample = ROOT / "integrations/promptfoo/examples/evaldesk-demo.json"
+        page.locator("#importFile").set_input_files(str(sample))
+        page.wait_for_function("document.querySelectorAll('#caseList .case').length === 6")
+        check("0 / 6" in page.locator("#metrics").inner_text() and "待完成评测" in page.locator("#resultBar").inner_text(), "Actual Promptfoo synthetic sample imports six pending A/B cases")
+        page.locator("#navReport").click()
+        page.locator("#reportFilter").select_option("demo")
+        check("当前 6 条用例" in page.locator("#reportView").inner_text() and "尚无完整评分" in page.locator("#reportView").inner_text() and "分母 0" in page.locator("#reportView").inner_text(), "Converted synthetic results never create human averages")
         check(not errors, f"No uncaught browser errors ({errors})")
         check(not external, "No external network requests")
         browser.close()
